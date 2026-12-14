@@ -49,7 +49,7 @@
     using EventTrigger = Microsoft.Xaml.Behaviors.EventTrigger;
 #endif
 
-#if NET5_0_WINDOWS || NET6_0_WINDOWS
+#if NET
     using System.IO;
     using System.Xml;
 #endif

@@ -14,6 +14,7 @@ namespace Setup.UWP
 
         public App()
         {
+            LogManager.GetLog = type => new DebugLog(type);
             Initialize();
             InitializeComponent();
         }
