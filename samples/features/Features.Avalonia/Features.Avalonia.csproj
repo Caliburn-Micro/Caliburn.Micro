@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <LangVersion>10</LangVersion>
   </PropertyGroup>
@@ -21,27 +21,27 @@
     <None Remove=".gitignore" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="12.0.4" />
-    <PackageReference Include="Avalonia.Desktop" Version="12.0.4" />
-    <PackageReference Include="Avalonia.Markup.Xaml.Loader" Version="12.0.4" />
+    <PackageReference Include="Avalonia" Version="12.1.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.0" />
+    <PackageReference Include="Avalonia.Markup.Xaml.Loader" Version="12.1.0" />
 
-    <PackageReference Include="Avalonia.Themes.FLuent" Version="12.0.4" />
+    <PackageReference Include="Avalonia.Themes.FLuent" Version="12.1.0" />
     <PackageReference Include="MessageBox.Avalonia" Version="12.0.0" />
     <PackageReference Include="System.Reactive" Version="6.1.0" />
-    <PackageReference Include="Xaml.Behaviors.Avalonia" Version="12.0.0.1" />
-    <PackageReference Include="Xaml.Behaviors.Interactivity" Version="12.0.0.1" />
+    <PackageReference Include="Xaml.Behaviors.Avalonia" Version="12.0.5" />
+    <PackageReference Include="Xaml.Behaviors.Interactivity" Version="12.0.5" />
     <!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
-    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.2">
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
       <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
       <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="Caliburn.Micro.Avalonia">
-      <HintPath>..\..\..\bin\Caliburn.Micro.Avalonia\Release\net8.0\Caliburn.Micro.Avalonia.dll</HintPath>
+      <HintPath>..\..\..\bin\Caliburn.Micro.Avalonia\Release\net10.0\Caliburn.Micro.Avalonia.dll</HintPath>
     </Reference>
     <Reference Include="Caliburn.Micro.Core">
-      <HintPath>..\..\..\bin\Caliburn.Micro.Avalonia\Release\net8.0\Caliburn.Micro.Core.dll</HintPath>
+      <HintPath>..\..\..\bin\Caliburn.Micro.Avalonia\Release\net10.0\Caliburn.Micro.Core.dll</HintPath>
     </Reference>
   </ItemGroup>
 
@@ -53,8 +53,43 @@
     <Compile Update="Views\BindingsView.axaml.cs">
       <DependentUpon>BindingsView.axaml</DependentUpon>
     </Compile>
+    <Compile Update="Views\BubblingView.axaml.cs">
+      <DependentUpon>BubblingView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\ConductorView.axaml.cs">
+      <DependentUpon>ConductorView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\CoroutineView.axaml.cs">
+      <DependentUpon>CoroutineView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\DesignTimeView.axaml.cs">
+      <DependentUpon>DesignTimeView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\EventAggregationView.axaml.cs">
+      <DependentUpon>EventAggregationView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\MainAggregationView.axaml.cs">
+      <DependentUpon>MainAggregationView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\NavigationSourceView.axaml.cs">
+      <DependentUpon>NavigationSourceView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\ShellView.axaml.cs">
+      <DependentUpon>ShellView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\TabView.axaml.cs">
+      <DependentUpon>TabView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\Events\EventDestinationView.axaml.cs">
+      <DependentUpon>EventDestinationView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\Events\EventSourceView.axaml.cs">
+      <DependentUpon>EventSourceView.axaml</DependentUpon>
+    </Compile>
   </ItemGroup>
-
+  <ItemGroup>
+    <AvaloniaResource Include="Styles\**" />
+  </ItemGroup>
 
   <Import Project="..\Features.CrossPlatform.Shared\Features.CrossPlatform.Shared.projitems" Label="Shared" />
 </Project>

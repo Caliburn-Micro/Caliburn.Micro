@@ -12,9 +12,6 @@ namespace Setup.Avalonia.Views
         public ShellView()
         {
             InitializeComponent();
-#if DEBUG
-            this.AttachDevTools();
-#endif
         }
 
     }

@@ -1,12 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:cm="clr-namespace:Caliburn.Micro.Xamarin.Forms;assembly=Caliburn.Micro.Xamarin.Forms"
-             x:Class="Features.CrossPlatform.Views.NavigationSourceView"
-             Title="navigation">
-	<StackLayout>
-    <Entry Text="{Binding Text, Mode=TwoWay}" Placeholder="Text" />
-    <Switch IsToggled="{Binding IsEnabled, Mode=TwoWay}" />
-    <Button Text="Navigate" cm:Message.Attach="Navigate" />
-	</StackLayout>
+<ContentPage
+    x:Class="Features.CrossPlatform.Views.NavigationSourceView"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cm="clr-namespace:Caliburn.Micro.Xamarin.Forms;assembly=Caliburn.Micro.Xamarin.Forms"
+    Title="navigation">
+    <StackLayout>
+        <Entry Placeholder="Text" Text="{Binding Text, Mode=TwoWay}" />
+        <Switch IsToggled="{Binding IsEnabled, Mode=TwoWay}" />
+        <Button cm:Message.Attach="Navigate" Text="Navigate" />
+    </StackLayout>
 </ContentPage>
