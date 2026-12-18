@@ -1,11 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentView xmlns="http://xamarin.com/schemas/2014/forms"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Features.CrossPlatform.Views.FeatureView">
+<ContentView
+    x:Class="Features.CrossPlatform.Views.FeatureView"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
     <StackLayout Padding="12">
-        <Label Text="{Binding Title}" FontSize="26"/>
-        <Label Text="{Binding Description}"/>
+        <Label FontSize="26" Text="{Binding Title}" />
+        <Label Text="{Binding Description}" />
     </StackLayout>
-    
+
 </ContentView>

@@ -18,7 +18,7 @@ namespace Setup.WPF.Core.ViewModels
 
         public ShellViewModel()
         {
-            Title = "Welcome to Caliburn Micro in .net 8 WPF";
+            Title = "Welcome to Caliburn Micro in .net 10 WPF";
         }
 
     }

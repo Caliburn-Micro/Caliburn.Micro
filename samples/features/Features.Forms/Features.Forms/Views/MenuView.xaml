@@ -1,26 +1,33 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:cm="clr-namespace:Caliburn.Micro.Xamarin.Forms;assembly=Caliburn.Micro.Xamarin.Forms"
-             x:Class="Features.CrossPlatform.Views.MenuView"
-             Title="features">
+<ContentPage
+    x:Class="Features.CrossPlatform.Views.MenuView"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cm="clr-namespace:Caliburn.Micro.Xamarin.Forms;assembly=Caliburn.Micro.Xamarin.Forms"
+    Title="features">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <ListView ItemsSource="{Binding Features}" Grid.Row="1" HasUnevenRows="True"
-                  cm:Message.Attach="[Event ItemSelected] = [ShowFeature($selectedItem)]">
+        <ListView
+            Grid.Row="1"
+            cm:Message.Attach="[Event ItemSelected] = [ShowFeature($selectedItem)]"
+            HasUnevenRows="True"
+            ItemsSource="{Binding Features}">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <ViewCell>
-                        <ContentView cm:View.Model="{Binding}" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand"/>
+                        <ContentView
+                            cm:View.Model="{Binding}"
+                            HorizontalOptions="FillAndExpand"
+                            VerticalOptions="FillAndExpand" />
                     </ViewCell>
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
-       
-        
+
+
     </Grid>
 </ContentPage>

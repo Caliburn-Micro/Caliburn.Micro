@@ -1,5 +1,5 @@
 pool:
-  vmImage: windows-2022
+  vmImage: windows-2025-vs2026
   demands:
   - MSBuild
 
@@ -15,7 +15,7 @@ steps:
   displayName: 'Install .NET'
   inputs:
     packageType: 'sdk'
-    version: '9.0.x' 
+    version: '11.0.x' 
 
 
 - task: PowerShell@2
@@ -24,7 +24,7 @@ steps:
     targetType: 'inline'
     script: |
       & dotnet workload search
-      & dotnet workload install maui maui-android maui-ios maui-maccatalyst maui-windows android --source https://api.nuget.org/v3/index.json
+      & dotnet workload install maui maui-tizen maui-android maui-ios maui-maccatalyst maui-windows android --source https://api.nuget.org/v3/index.json
       & dotnet workload list
 
 - task: NuGetToolInstaller@1
