@@ -40,7 +40,7 @@ namespace Caliburn.Micro
         /// <param name = "subscriber">The instance to subscribe for event publication.</param>
         public static void SubscribeOnBackgroundThread(this IEventAggregator eventAggregator, object subscriber)
         {
-            eventAggregator.Subscribe(subscriber, f => Task.Factory.StartNew(f, default, TaskCreationOptions.None, TaskScheduler.Default));
+            eventAggregator.Subscribe(subscriber, f => Task.Factory.StartNew(f, default, TaskCreationOptions.None, TaskScheduler.Default).Unwrap());
         }
 
         /// <summary>
@@ -110,7 +110,7 @@ namespace Caliburn.Micro
         /// <returns>A task that represents the asynchronous operation.</returns>
         public static Task PublishOnBackgroundThreadAsync(this IEventAggregator eventAggregator, object message, CancellationToken cancellationToken)
         {
-            return eventAggregator.PublishAsync(message, f => Task.Factory.StartNew(f, default, TaskCreationOptions.None, TaskScheduler.Default), cancellationToken);
+            return eventAggregator.PublishAsync(message, f => Task.Factory.StartNew(f, default, TaskCreationOptions.None, TaskScheduler.Default).Unwrap(), cancellationToken);
         }
 
         /// <summary>
