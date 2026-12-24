@@ -96,12 +96,18 @@ namespace Caliburn.Micro.Core.Tests
         public async Task PublishOnBackgroundThreadAsync_WaitsForHandlersToComplete()
         {
             var eventAggregator = new EventAggregator();
+            var handlerStarted = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
             var handlerCompletion = new TaskCompletionSource<bool>();
             var target = new Mock<IHandle<string>>();
-            target.Setup(x => x.HandleAsync("Test", It.IsAny<CancellationToken>())).Returns(handlerCompletion.Task);
+            target.Setup(x => x.HandleAsync("Test", It.IsAny<CancellationToken>())).Returns(() =>
+            {
+                handlerStarted.SetResult(true);
+                return handlerCompletion.Task;
+            });
             eventAggregator.SubscribeOnPublishedThread(target.Object);
 
             var publishTask = eventAggregator.PublishOnBackgroundThreadAsync("Test");
+            await handlerStarted.Task;
             var firstCompleted = await Task.WhenAny(publishTask, Task.Delay(200));
 
             Assert.NotSame(publishTask, firstCompleted);
@@ -125,12 +131,18 @@ namespace Caliburn.Micro.Core.Tests
         public async Task SubscribeOnBackgroundThread_PublisherWaitsForHandlersToComplete()
         {
             var eventAggregator = new EventAggregator();
+            var handlerStarted = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
             var handlerCompletion = new TaskCompletionSource<bool>();
             var target = new Mock<IHandle<string>>();
-            target.Setup(x => x.HandleAsync("Test", It.IsAny<CancellationToken>())).Returns(handlerCompletion.Task);
+            target.Setup(x => x.HandleAsync("Test", It.IsAny<CancellationToken>())).Returns(() =>
+            {
+                handlerStarted.SetResult(true);
+                return handlerCompletion.Task;
+            });
             eventAggregator.SubscribeOnBackgroundThread(target.Object);
 
             var publishTask = eventAggregator.PublishOnCurrentThreadAsync("Test");
+            await handlerStarted.Task;
             var firstCompleted = await Task.WhenAny(publishTask, Task.Delay(200));
 
             Assert.NotSame(publishTask, firstCompleted);
