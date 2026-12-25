@@ -41,9 +41,9 @@ namespace Caliburn.Micro
     using Avalonia.Controls;
     using System.Text.RegularExpressions;
     using DependencyObject = Avalonia.AvaloniaObject;
+    using EventTrigger = Avalonia.Xaml.Interactions.Core.EventTriggerBehavior;
     using TriggerBase = Avalonia.Xaml.Interactivity.Trigger;
     using FrameworkElement = Avalonia.Controls.Control;
-    using EventTrigger = Microsoft.Xaml.Interactivity.EventTriggerBehavior;
 #elif MAUI
     using System.Reflection;
     using System.Text.RegularExpressions;
@@ -76,7 +76,7 @@ namespace Caliburn.Micro
         /// <param name="text">The message text.</param>
         /// <returns>The triggers parsed from the text.</returns>
 #if AVALONIA
-        public static IEnumerable<EventTrigger> Parse(DependencyObject target, string text) 
+        public static IEnumerable<EventTrigger> Parse(DependencyObject target, string text)
 #else
         public static IEnumerable<TriggerBase> Parse(DependencyObject target, string text)
 #endif
