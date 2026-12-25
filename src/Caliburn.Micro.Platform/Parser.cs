@@ -24,7 +24,7 @@ namespace Caliburn.Micro
     using Microsoft.UI.Xaml;
     using Microsoft.Xaml.Interactivity;
     using TriggerBase = Microsoft.Xaml.Interactivity.IBehavior;
-    using EventTrigger = Microsoft.Xaml.Interactions.Core.EventTriggerBehavior;
+    using EventTrigger = Microsoft.Xaml.Interactivity.EventTriggerBehavior;
     using TriggerAction = Microsoft.Xaml.Interactivity.IAction;
     using System.Text;
     using System.Text.RegularExpressions;
@@ -43,7 +43,7 @@ namespace Caliburn.Micro
     using DependencyObject = Avalonia.AvaloniaObject;
     using TriggerBase = Avalonia.Xaml.Interactivity.Trigger;
     using FrameworkElement = Avalonia.Controls.Control;
-    using EventTrigger = Avalonia.Xaml.Interactions.Core.EventTriggerBehavior;
+    using EventTrigger = Microsoft.Xaml.Interactivity.EventTriggerBehavior;
 #elif MAUI
     using System.Reflection;
     using System.Text.RegularExpressions;
