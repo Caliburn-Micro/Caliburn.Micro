@@ -7,7 +7,7 @@
     <DefaultLanguage>en-US</DefaultLanguage>
     <IsAotCompatible>true</IsAotCompatible>
     <DisableRuntimeMarshalling>true</DisableRuntimeMarshalling>
-    <LangVersion>10.0</LangVersion>
+    <LangVersion>14</LangVersion>
     <DefineConstants>WINDOWS_UWP</DefineConstants>
   </PropertyGroup>
 

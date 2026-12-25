@@ -5,7 +5,7 @@
     <RootNamespace>Caliburn.Micro</RootNamespace>
     <RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
     <UseWinUI>true</UseWinUI>
-    <LangVersion>10.0</LangVersion>
+    <LangVersion>14</LangVersion>
     <DefineConstants>WinUI3</DefineConstants>
 
     <PackageId>Caliburn.Micro.WinUI3</PackageId>
