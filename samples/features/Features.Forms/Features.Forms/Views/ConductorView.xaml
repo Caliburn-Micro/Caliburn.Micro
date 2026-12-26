@@ -1,14 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<TabbedPage xmlns="http://xamarin.com/schemas/2014/forms"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Features.CrossPlatform.Views.ConductorView"
-            xmlns:cm="clr-namespace:Caliburn.Micro.Xamarin.Forms;assembly=Caliburn.Micro.Xamarin.Forms"
-            ItemsSource="{Binding Items}"
-            SelectedItem="{Binding ActiveItem, Mode=TwoWay}"
-            Title ="conductor">
+<TabbedPage
+    x:Class="Features.CrossPlatform.Views.ConductorView"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cm="clr-namespace:Caliburn.Micro.Xamarin.Forms;assembly=Caliburn.Micro.Xamarin.Forms"
+    Title="conductor"
+    ItemsSource="{Binding Items}"
+    SelectedItem="{Binding ActiveItem, Mode=TwoWay}">
     <TabbedPage.ToolbarItems>
-      <ToolbarItem Text="Add" Clicked="OnAddTab" />
-      <ToolbarItem Text="Close" Clicked="OnCloseTab" />
+        <ToolbarItem Clicked="OnAddTab" Text="Add" />
+        <ToolbarItem Clicked="OnCloseTab" Text="Close" />
     </TabbedPage.ToolbarItems>
     <TabbedPage.ItemTemplate>
         <DataTemplate>

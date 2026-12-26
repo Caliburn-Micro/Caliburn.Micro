@@ -1,19 +1,23 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentView xmlns="http://xamarin.com/schemas/2014/forms"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Features.CrossPlatform.Views.Activity.MessageActivityView">
+<ContentView
+    x:Class="Features.CrossPlatform.Views.Activity.MessageActivityView"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
     <Grid Padding="12">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        
-        <BoxView Color="#FF225378" WidthRequest="60" HeightRequest="60" />
+
+        <BoxView
+            HeightRequest="60"
+            WidthRequest="60"
+            Color="#FF225378" />
 
         <StackLayout Grid.Column="1">
-            <Label Text="{Binding Title}"/>
-            <Label Text="{Binding Message}"/>
+            <Label Text="{Binding Title}" />
+            <Label Text="{Binding Message}" />
         </StackLayout>
-        
+
     </Grid>
 </ContentView>

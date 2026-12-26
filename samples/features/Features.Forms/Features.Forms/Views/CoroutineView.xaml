@@ -1,10 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Features.CrossPlatform.Views.CoroutineView"
-             xmlns:cm="clr-namespace:Caliburn.Micro.Xamarin.Forms;assembly=Caliburn.Micro.Xamarin.Forms"
-             Title="coroutines">
+<ContentPage
+    x:Class="Features.CrossPlatform.Views.CoroutineView"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cm="clr-namespace:Caliburn.Micro.Xamarin.Forms;assembly=Caliburn.Micro.Xamarin.Forms"
+    Title="coroutines">
     <StackLayout>
-        <Button cm:Message.Attach="Execute" Text="Execute Coroutine"/>
+        <Button cm:Message.Attach="Execute" Text="Execute Coroutine" />
     </StackLayout>
 </ContentPage>

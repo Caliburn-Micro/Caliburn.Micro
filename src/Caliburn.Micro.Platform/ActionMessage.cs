@@ -13,7 +13,6 @@
     using Windows.UI.Xaml.Controls;
     using Microsoft.Xaml.Interactivity;
     using TriggerBase = Microsoft.Xaml.Interactivity.IBehavior;
-    using EventTrigger = Microsoft.Xaml.Interactions.Core.EventTriggerBehavior;
 #elif AVALONIA
     using Avalonia;
     using Avalonia.Data;
@@ -40,7 +39,7 @@
     using Microsoft.UI.Xaml.Controls.Primitives;
     using Microsoft.Xaml.Interactivity;
     using TriggerBase = Microsoft.Xaml.Interactivity.IBehavior;
-    using EventTrigger = Microsoft.Xaml.Interactions.Core.EventTriggerBehavior;
+    using EventTrigger = Microsoft.Xaml.Interactivity.EventTriggerBehavior;
 #else
     using System.Windows;
     using System.Windows.Controls.Primitives;
@@ -50,7 +49,7 @@
     using EventTrigger = Microsoft.Xaml.Behaviors.EventTrigger;
 #endif
 
-#if NET5_0_WINDOWS || NET6_0_WINDOWS
+#if NET
     using System.IO;
     using System.Xml;
 #endif

@@ -1,27 +1,37 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:cm="clr-namespace:Caliburn.Micro.Xamarin.Forms;assembly=Caliburn.Micro.Xamarin.Forms"
-             x:Class="Features.CrossPlatform.Views.BindingsView"
-             Title="bindings">
+<ContentPage
+    x:Class="Features.CrossPlatform.Views.BindingsView"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cm="clr-namespace:Caliburn.Micro.Xamarin.Forms;assembly=Caliburn.Micro.Xamarin.Forms"
+    Title="bindings">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        <ListView ItemsSource="{Binding Activities}" SelectedItem="{Binding SelectedActivity, Mode=TwoWay}" HasUnevenRows="True">
+        <ListView
+            HasUnevenRows="True"
+            ItemsSource="{Binding Activities}"
+            SelectedItem="{Binding SelectedActivity, Mode=TwoWay}">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <ViewCell>
-                        <ContentView cm:View.Model="{Binding}" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand"/>
+                        <ContentView
+                            cm:View.Model="{Binding}"
+                            HorizontalOptions="FillAndExpand"
+                            VerticalOptions="FillAndExpand" />
                     </ViewCell>
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
 
-        <StackLayout Orientation="Horizontal" Padding="12" Grid.Row="1">
-            <Label Text="Selected:" FontAttributes="Bold"/>
-            <Label Text="{Binding SelectedActivity.Title}"/>
+        <StackLayout
+            Grid.Row="1"
+            Padding="12"
+            Orientation="Horizontal">
+            <Label FontAttributes="Bold" Text="Selected:" />
+            <Label Text="{Binding SelectedActivity.Title}" />
         </StackLayout>
     </Grid>
 </ContentPage>
